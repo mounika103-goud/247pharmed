@@ -1,0 +1,112 @@
+/* Medicines Section Styles */
+#medicines {
+    padding: 50px 0;
+}
+
+#medicines h1 {
+    color: #a94442;
+    /* Dark red color */
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#medicines p {
+    font-size: 1.1em;
+    color: #721c24;
+    text-align: center;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.col-md-4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.card-wrapper {
+    position: relative;
+    margin-bottom: 30px;
+    height: 400px;
+    /* Ensure consistent height */
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+    border: none;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* More pronounced shadow */
+    border-radius: 25px; /* More rounded corners */
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for shadow */
+    height: 400px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #333;
+}
+
+.card-text {
+    color: #777;
+    font-size: 1.1em;
+}
+
+.btn-primary {
+    background-color: #d9534f;
+    border-color: #d9534f;
+    transition: background-color 0.3s ease;
+    padding: 10px 20px;
+    font-size: 1em;
+}
+
+.btn-primary:hover {
+    background-color: #c9302c;
+    border-color: #c9302c;
+}
+
+.btn-primary.active {
+    background-color: #c9302c !important;
+    border-color: #c9302c !important;
+    transform: scale(0.95);
+    /* Slight scale down effect */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    /* More pronounced shadow */
+}
+
+.section-header {
+    background-color: #f0f0f0;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-content {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - 247Pharmed</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2b7a78;
+            --secondary-color: #3a506b;
+            --accent-color: #5fb49c;
+            --light-color: #f0f5f9;
+            --dark-color: #1a1a2e;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('myorder.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            /* Bootstrap class py-2 adds padding */
+        }
+
+        .logo-container img {
+            height: 60px;
+            /* Consistent logo height */
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Search Styles within Header */
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .search-input {
+            border-radius: 30px;
+            padding: 12px 20px;
+            /* Consistent padding */
+            border: 2px solid var(--light-color);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(43, 122, 120, 0.25);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            /* Consistent size */
+            height: 40px;
+            /* Consistent size */
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: var(--secondary-color);
+            transform: rotate(10deg);
+        }
+
+        /* Main Navigation Bar Styles */
+        .main-nav {
+            /* Base styles often handled by Bootstrap classes like navbar-dark, sticky-top */
+            /* Ensure background color consistency if not using navbar-dark/light appropriately */
+        }
+
+        /* Navigation Links Styles (Ensure these specific rules are applied) */
+        .navbar-nav .nav-item {
+            margin: 0 5px;
+            /* Consistent horizontal spacing */
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 600;
+            color: #fff;
+            /* White text */
+            background-color: #2b7a78;
+            /* Teal background */
+            padding: 12px 20px;
+            /* Consistent padding for height/spacing */
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            /* Ensure vertical alignment if needed, though Bootstrap usually handles this */
+            display: flex;
+            /* Helps align icon and text */
+            align-items: center;
+            /* Vertically center icon and text */
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: #3a506b;
+            /* Darker teal on hover */
+            color: #f0f5f9;
+            /* Light background on hover */
+            transform: translateY(-2px);
+            /* Slight lift on hover */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            /* Add shadow */
+        }
+
+        /* Ensure dropdown menu styles are consistent if needed */
+        .dropdown-menu {
+            /* Add specific styles here if default Bootstrap isn't sufficient */
+        }
+
+        .dropdown-item {
+            /* Add specific styles here if default Bootstrap isn't sufficient */
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .footer {
+            background: #3a506b;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .footer a {
+            color: #f7fff7;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .basket-item {
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+        }
+
+        .basket-item:last-child {
+            border-bottom: none;
+        }
+
+        .basket-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .cart-container {
+            margin-top: 30px;
+            background: transparent;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            justify-content: space-between;
+            height: 150px;
+            /* Match card image height */
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item img {
+            width: 150px;
+            /* Match card image width */
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item h5 {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .cart-item p {
+            color: #777;
+            margin: 0;
+        }
+
+        .cart-summary {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .cart-summary h4 {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .cart-summary .btn-primary {
+            background-color: #27ae60;
+            border-color: #27ae60;
+            transition: background-color 0.3s ease;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 25px;
+        }
+
+        .cart-summary .btn-primary:hover {
+            background-color: #219653;
+            border-color: #219653;
+        }
+
+        .section-header {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-content {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Cart Items Section Styles */
+        #cartItemsContainer .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            justify-content: space-between;
+        }
+
+        #cartItemsContainer .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        #cartItemsContainer .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+
+        #cartItemsContainer .cart-item-details {
+            flex-grow: 1;
+        }
+
+        #cartItemsContainer .cart-item h5 {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        #cartItemsContainer .cart-item p {
+            color: #777;
+            margin: 0;
+        }
+
+        /* Consultation Booking Section Styles */
+        #consultationBooking .form-group {
+            margin-bottom: 15px;
+        }
+
+        #consultationBooking label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        #consultationBooking .form-control {
+            border-radius: 20px;
+        }
+
+        /* Booking Slot Section Styles */
+        #bookingSlot .form-group {
+            margin-bottom: 15px;
+        }
+
+        #bookingSlot label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        #bookingSlot .form-control {
+            border-radius: 20px;
+        }
+
+        /* Navigation Links Section Styles */
+        .navbar-nav .nav-item {
+            margin: 0 10px;
+            /* Spacing between items */
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 600;
+            color: #fff;
+            /* White text */
+            background-color: #2b7a78;
+            /* Teal background */
+            padding: 12px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: #3a506b;
+            /* Darker teal on hover */
+            color: #f0f5f9;
+            /* Light background on hover */
+            transform: translateY(-2px);
+            /* Slight lift on hover */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            /* Add shadow */
+        }
+
+        #profileSection {
+            display: none;
+            /* Hide by default */
+        }
+
+        .cart-container h1 {
+            color: #00264d;
+            /* Darker color */
+            text-align: center;
+            font-weight: 900;
+            /* Bolder font weight */
+        }
+
+        /* General adjustments for a cleaner look */
+        .cart-container {
+            background: rgba(255, 255, 255, 0.7);
+            /* More transparent background */
+            border-radius: 20px;
+            /* More rounded corners */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            /* Enhanced shadow */
+            padding: 30px;
+            /* Increased padding */
+        }
+
+        /* Cart Items Section Styles */
+        #cartItemsContainer .cart-item {
+            padding: 20px 0;
+            /* Increased padding */
+            border-bottom: 2px solid #f2f2f2;
+            /* Thicker and lighter border */
+            align-items: center;
+            /* Vertically align items */
+        }
+
+        #cartItemsContainer .cart-item img {
+            width: 120px;
+            /* Adjusted image size */
+            height: 120px;
+            border-radius: 15px;
+            /* More rounded corners */
+            margin-right: 30px;
+            /* Increased spacing */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            /* Subtle shadow for images */
+        }
+
+        #cartItemsContainer .cart-item-details {
+            flex-grow: 1;
+        }
+
+        #cartItemsContainer .cart-item h5 {
+            font-size: 1.3em;
+            /* Slightly larger font size */
+            color: #3a506b;
+            /* Primary text color */
+            margin-bottom: 8px;
+        }
+
+        #cartItemsContainer .cart-item p {
+            color: #707b8c;
+            /* Secondary text color */
+            font-size: 1.1em;
+        }
+
+        /* Cart Summary Styles */
+        .cart-summary {
+            margin-top: 40px;
+            text-align: right;
+            border-top: 2px dashed #ddd;
+            /* Separator line */
+            padding-top: 20px;
+        }
+
+        .cart-summary h4 {
+            font-size: 1.7em;
+            /* Increased font size */
+            font-weight: 700;
+            /* Slightly lighter font weight */
+            color: #3a506b;
+            /* Primary text color */
+            margin-bottom: 30px;
+        }
+
+        .cart-summary .btn-primary {
+            background-color: #5cb85c;
+            /* Bootstrap success color */
+            border-color: #4cae4c;
+            color: white;
+            padding: 14px 35px;
+            /* Adjusted padding */
+            font-size: 1.2em;
+            border-radius: 30px;
+            /* More rounded corners */
+            transition: all 0.3s ease;
+        }
+
+        .cart-summary .btn-primary:hover {
+            background-color: #4cae4c;
+            border-color: #4cae4c;
+            transform: translateY(-3px);
+            /* Slight lift on hover */
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            /* Enhanced shadow on hover */
+        }
+
+        /* Section Header Styles */
+        .section-header {
+            background-color: #e9ecef;
+            /* Bootstrap light gray */
+            padding: 15px;
+            /* Increased padding */
+            border-radius: 25px;
+            /* More rounded corners */
+            margin-bottom: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1em;
+            color: #495057;
+            /* Darker text color */
+            transition: background-color 0.3s ease;
+        }
+
+        .section-header:hover {
+            background-color: #d1d5db;
+            /* Slightly darker on hover */
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #495057;
+            /* Darker label color */
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control {
+            border-radius: 25px;
+            /* More rounded corners */
+            padding: 12px 20px;
+            font-size: 1em;
+            border: 1px solid #ced4da;
+            /* Bootstrap default border color */
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #80bdff;
+            /* Bootstrap focus border color */
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+            /* Bootstrap focus shadow */
+        }
+
+        /* Billing Section Styles */
+        .billing-section {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .billing-section h4 {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #3a506b;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .billing-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .billing-item:last-child {
+            border-bottom: none;
+        }
+
+        .billing-total {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #3a506b;
+            padding-top: 20px;
+        }
+
+        .coupon-input {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .coupon-input input {
+            border-radius: 20px 0 0 20px;
+            padding: 10px 15px;
+            border: 1px solid #ced4da;
+            flex-grow: 1;
+        }
+
+        .coupon-input button {
+            border-radius: 0 20px 20px 0;
+            background: #5cb85c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .coupon-input button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .cart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .save-later-btn {
+            color: var(--primary-color);
+            border: none;
+            background: none;
+            font-size: 0.9rem;
+        }
+
+        .payment-method {
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary-color);
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary-color);
+            background: rgba(43, 122, 120, 0.05);
+        }
+
+        .order-status {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .status-dot.completed {
+            background: var(--primary-color);
+        }
+
+        .status-dot.pending {
+            background: #ffc107;
+        }
+
+        .reorder-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main Header -->
+    <header class="main-header py-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-2 col-md-3 col-6">
+                    <div class="logo-container">
+                        <a href="home.html">
+                            <img src="logo.png" alt="247Pharmed" class="img-fluid">
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-5 col-12 mt-3 mt-md-0">
+                    <div class="search-container">
+                        <input type="text" class="form-control search-input" placeholder="Search medicines, healthcare products..." id="searchInput" onkeyup="showSuggestions()">
+                        <button class="btn search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div id="suggestions" class="suggestions"></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-6 text-end">
+                    <div id="profileSection">
+                        <!-- Profile content will be dynamically added here -->
+                    </div>
+                    <div id="authButtons">
+                        <a href="login.html" class="btn btn-outline-primary me-2">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Links Section -->
+    <nav class="navbar navbar-expand-lg navbar-dark main-nav sticky-top">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href='home.html'><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="medicines.html"><i class="fas fa-pills me-1"></i>Medicines</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="diagnostics.html"><i class="fas fa-flask me-1"></i>Diagnostics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="healthcare-essentials.html"><i class="fas fa-first-aid me-1"></i>Healthcare Essentials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="online-consultation.html"><i class="fas fa-user-md me-1"></i>Online Consultation</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <!-- Ensure data-bs-toggle="dropdown" is on the <a> tag -->
+                        <a class="nav-link dropdown-toggle" href="#" id="dealsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-tag me-2"></i>Deals & Discounts
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dealsDropdown">
+                            <li><a class="dropdown-item" href="deals-discounts.html">All Deals</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="deals-discounts.html?category=flash">Flash Sales</a></li>
+                            <li><a class="dropdown-item" href="deals-discounts.html?category=seasonal">Seasonal Offers</a></li>
+                            <li><a class="dropdown-item" href="deals-discounts.html?category=subscription">Subscription Benefits</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="basket.html"><i class="fas fa-shopping-cart me-1"></i>Basket/My Orders</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Basket/My Orders Section -->
+    <div class="container mt-5">
+        <div class="row">
+            <!-- Cart Items -->
+            <div class="col-md-8">
+                <div class="cart-container">
+                    <h3>My Cart</h3>
+                    <div id="cartItems">
+                        <!-- Cart items will be dynamically added here -->
+                    </div>
+                    <div id="savedItems" style="display: none;">
+                        <h4 class="mt-4">Saved for Later</h4>
+                        <!-- Saved items will appear here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-md-4">
+                <div class="cart-container">
+                    <h4>Order Summary</h4>
+                    <div class="summary-details">
+                        <!-- Summary details -->
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="showPaymentMethods()">
+                        Proceed to Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Methods Modal -->
+        <div class="modal fade" id="paymentModal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5>Select Payment Method</h5>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="payment-methods">
+                            <div class="payment-method" onclick="selectPayment('card')">
+                                <i class="fas fa-credit-card"></i> Credit/Debit Card
+                            </div>
+                            <div class="payment-method" onclick="selectPayment('upi')">
+                                <i class="fas fa-mobile-alt"></i> UPI
+                            </div>
+                            <div class="payment-method" onclick="selectPayment('cod')">
+                                <i class="fas fa-money-bill"></i> Cash on Delivery
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Tracking Section -->
+        <div class="order-tracking mt-4" id="orderTracking" style="display: none;">
+            <h3>Track Your Order</h3>
+            <div class="tracking-timeline">
+                <!-- Order status timeline -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let savedItems = [];
+
+        function initializeCart() {
+            cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            savedItems = JSON.parse(localStorage.getItem('savedItems') || '[]');
+            renderCart();
+        }
+
+        function saveForLater(itemId) {
+            const item = cart.find(i => i.id === itemId);
+            if (item) {
+                cart = cart.filter(i => i.id !== itemId);
+                savedItems.push(item);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                localStorage.setItem('savedItems', JSON.stringify(savedItems));
+                renderCart();
+            }
+        }
+
+        function moveToCart(itemId) {
+            const item = savedItems.find(i => i.id === itemId);
+            if (item) {
+                savedItems = savedItems.filter(i => i.id !== itemId);
+                cart.push(item);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                localStorage.setItem('savedItems', JSON.stringify(savedItems));
+                renderCart();
+            }
+        }
+
+        function reorderItem(orderId) {
+            // Get past order details and add to cart
+            const pastOrder = getPastOrder(orderId);
+            if (pastOrder) {
+                cart.push(...pastOrder.items);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCart();
+            }
+        }
+
+        function cancelOrder(orderId) {
+            // Implement order cancellation
+            if (confirm('Are you sure you want to cancel this order?')) {
+                // Call API to cancel order
+                alert('Order cancelled successfully! Refund will be processed within 24 hours.');
+            }
+        }
+
+        function showPaymentMethods() {
+            const modal = new bootstrap.Modal(document.getElementById('paymentModal'));
+            modal.show();
+        }
+
+        function selectPayment(method) {
+            document.querySelectorAll('.payment-method').forEach(pm => {
+                pm.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+        }
+
+        function renderCart() {
+            const cartContainer = document.getElementById('cartItems');
+            const savedContainer = document.getElementById('savedItems');
+
+            // Render cart items
+            cartContainer.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="d-flex">
+                        <img src="${item.image}" alt="${item.name}" width="80">
+                        <div class="ms-3">
+                            <h5>${item.name}</h5>
+                            <p class="mb-1">₹${item.price}</p>
+                            <button class="save-later-btn" onclick="saveForLater('${item.id}')">
+                                Save for later
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render saved items
+            if (savedItems.length > 0) {
+                savedContainer.style.display = 'block';
+                savedContainer.innerHTML += savedItems.map(item => `
+                    <div class="cart-item">
+                        <div class="d-flex">
+                            <img src="${item.image}" alt="${item.name}" width="80">
+                            <div class="ms-3">
+                                <h5>${item.name}</h5>
+                                <p class="mb-1">₹${item.price}</p>
+                                <button class="save-later-btn" onclick="moveToCart('${item.id}')">
+                                    Move to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Initialize cart on page load
+        document.addEventListener('DOMContentLoaded', initializeCart);
+    </script>
+</body>
+
+</html>

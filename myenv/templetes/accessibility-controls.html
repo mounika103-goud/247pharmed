@@ -1,0 +1,156 @@
+<div class="accessibility-panel">
+    <div class="accessibility-trigger" onclick="toggleAccessibilityPanel()">
+        <i class="fas fa-universal-access"></i>
+    </div>
+
+    <div class="accessibility-content">
+        <div class="tab-container">
+            <div class="tab-header">
+                <button class="tab-btn active" onclick="switchTab('display')">Display</button>
+                <button class="tab-btn" onclick="switchTab('text')">Text</button>
+                <button class="tab-btn" onclick="switchTab('language')">Language</button>
+                <button class="tab-btn" onclick="switchTab('assistance')">Assistance</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- Display Settings -->
+                <div id="display" class="tab-pane active">
+                    <div class="control-group">
+                        <label>Theme Mode</label>
+                        <div class="theme-options">
+                            <button onclick="window.accessibility.toggleTheme()" class="theme-toggle" aria-label="Toggle dark mode">
+                                <i class="fas fa-moon"></i>
+                                <span>Dark Mode</span>
+                            </button>
+                            <button onclick="window.accessibility.toggleContrast()" class="contrast-toggle" aria-label="Toggle high contrast">
+                                <i class="fas fa-adjust"></i>
+                                <span>High Contrast</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Animation Preferences</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="reduceMotion" onchange="window.accessibility.toggleMotion()">
+                            <label for="reduceMotion">Reduce Motion</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Settings -->
+                <div id="text" class="tab-pane">
+                    <div class="control-group">
+                        <label>Text Size</label>
+                        <div class="size-controls">
+                            <button onclick="window.accessibility.decreaseFont()" aria-label="Decrease font size">A-</button>
+                            <span class="current-size">100%</span>
+                            <button onclick="window.accessibility.increaseFont()" aria-label="Increase font size">A+</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Text Spacing</label>
+                        <input type="range" min="1" max="2" step="0.1" value="1" 
+                               onchange="window.accessibility.setLineSpacing(this.value)">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Dyslexia Font</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="dyslexiaFont" onchange="window.accessibility.toggleDyslexiaFont()">
+                            <label for="dyslexiaFont">Use OpenDyslexic Font</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Language Settings -->
+                <div id="language" class="tab-pane">
+                    <div class="control-group">
+                        <label>Select Language</label>
+                        <select class="language-select" onchange="window.accessibility.setLanguage(this.value)">
+                            <option value="en">English</option>
+                            <option value="hi">हिंदी (Hindi)</option>
+                            <option value="te">తెలుగు (Telugu)</option>
+                            <option value="ta">தமிழ் (Tamil)</option>
+                            <option value="ml">മലയാളം (Malayalam)</option>
+                            <option value="bn">বাংলা (Bengali)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Screen Reader</label>
+                        <button onclick="window.accessibility.toggleScreenReader()" class="reader-toggle">
+                            <i class="fas fa-volume-up"></i>
+                            <span>Toggle Screen Reader</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Assistance Settings -->
+                <div id="assistance" class="tab-pane">
+                    <div class="control-group">
+                        <label>AI Assistant</label>
+                        <button onclick="window.aiAssistant.toggle()" class="assistant-toggle">
+                            <i class="fas fa-robot"></i>
+                            <span>Open AI Assistant</span>
+                        </button>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Voice Input</label>
+                        <button onclick="window.accessibility.startVoiceInput()" class="voice-toggle">
+                            <i class="fas fa-microphone"></i>
+                            <span>Start Voice Input</span>
+                        </button>
+                    </div>
+
+                    <div class="keyboard-shortcuts">
+                        <h4>Keyboard Shortcuts</h4>
+                        <ul>
+                            <li><kbd>Alt</kbd> + <kbd>T</kbd> - Toggle Theme</li>
+                            <li><kbd>Alt</kbd> + <kbd>C</kbd> - Toggle Contrast</li>
+                            <li><kbd>Alt</kbd> + <kbd>A</kbd> - Open AI Assistant</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Chatbot Window -->
+<div id="chatWindow" class="chatbot-window" role="dialog" aria-label="AI Assistant">
+    <div class="chat-header">
+        <div class="chat-title">
+            <i class="fas fa-robot"></i>
+            <h3>AI Assistant</h3>
+        </div>
+        <div class="chat-controls">
+            <button onclick="window.aiAssistant.toggleVoice()" aria-label="Toggle voice response">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            <button onclick="window.aiAssistant.toggle()" aria-label="Close chat">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="chatContent" class="chat-content" role="log">
+        <!-- Chat messages will be dynamically added here -->
+    </div>
+
+    <div class="chat-input">
+        <input type="text" 
+               placeholder="Type your question..." 
+               aria-label="Chat message"
+               onkeypress="if(event.key === 'Enter') window.aiAssistant.sendMessage(this.value)">
+        <button onclick="window.aiAssistant.startVoiceInput()" aria-label="Start voice input">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <button onclick="window.aiAssistant.sendMessage(this.previousElementSibling.previousElementSibling.value)" 
+                aria-label="Send message">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+</div>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Map - 247Pharmed</title>
+    <style>
+        .sitemap-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .sitemap-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .sitemap-section h2 {
+            color: #1F2937;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sitemap-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sitemap-links li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .sitemap-links li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #4F46E5;
+        }
+
+        .sitemap-links a {
+            color: #4B5563;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .sitemap-links a:hover {
+            color: #4F46E5;
+        }
+    </style>
+</head>
+<body>
+    <div class="sitemap-container">
+        <h1>Site Map</h1>
+        
+        <div class="sitemap-grid">
+            <div class="sitemap-section">
+                <h2><i class="fas fa-shopping-cart"></i> Shop</h2>
+                <ul class="sitemap-links">
+                    <li><a href="medicines.html">Medicines</a></li>
+                    <li><a href="healthcare.html">Healthcare Products</a></li>
+                    <li><a href="diagnostics.html">Diagnostics</a></li>
+                </ul>
+            </div>
+
+            <div class="sitemap-section">
+                <h2><i class="fas fa-user-md"></i> Services</h2>
+                <ul class="sitemap-links">
+                    <li><a href="consultation.html">Online Consultation</a></li>
+                    <li><a href="lab-tests.html">Lab Tests</a></li>
+                    <li><a href="health-packages.html">Health Packages</a></li>
+                </ul>
+            </div>
+
+            <!-- Add more sections as needed -->
+        </div>
+    </div>
+</body>
+</html>

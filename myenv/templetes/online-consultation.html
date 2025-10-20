@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Consultation - 247Pharmed</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        :root {
+            --primary-color: #2b7a78;
+            --secondary-color: #3a506b;
+            --accent-color: #5fb49c;
+            --light-color: #f0f5f9;
+            --dark-color: #1a1a2e;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('backgroundo.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            overflow-x: hidden;
+        }
+         /* Header Styles */
+                 /* Header Styles */
+                 .main-header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            /* Bootstrap class py-2 adds padding */
+        }
+
+        .logo-container img {
+            height: 60px; /* Consistent logo height */
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Search Styles within Header */
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+        }
+        .search-input {
+            border-radius: 30px;
+            padding: 12px 20px; /* Consistent padding */
+            border: 2px solid var(--light-color);
+            transition: all 0.3s ease;
+        }
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(43, 122, 120, 0.25);
+        }
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px; /* Consistent size */
+            height: 40px; /* Consistent size */
+            transition: all 0.3s ease;
+        }
+        .search-btn:hover {
+            background: var(--secondary-color);
+            transform: rotate(10deg);
+        }
+
+        /* Main Navigation Bar Styles */
+        .main-nav {
+             /* Base styles often handled by Bootstrap classes like navbar-dark, sticky-top */
+             /* Ensure background color consistency if not using navbar-dark/light appropriately */
+        }
+
+        /* Navigation Links Styles (Ensure these specific rules are applied) */
+        .navbar-nav .nav-item {
+            margin: 0 5px; /* Consistent horizontal spacing */
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 600;
+            color: #fff; /* White text */
+            background-color: #2b7a78; /* Teal background */
+            padding: 12px 20px; /* Consistent padding for height/spacing */
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            /* Ensure vertical alignment if needed, though Bootstrap usually handles this */
+            display: flex; /* Helps align icon and text */
+            align-items: center; /* Vertically center icon and text */
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: #3a506b; /* Darker teal on hover */
+            color: #f0f5f9; /* Light background on hover */
+            transform: translateY(-2px); /* Slight lift on hover */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Add shadow */
+        }
+
+        /* Ensure dropdown menu styles are consistent if needed */
+        .dropdown-menu {
+            /* Add specific styles here if default Bootstrap isn't sufficient */
+        }
+        .dropdown-item {
+             /* Add specific styles here if default Bootstrap isn't sufficient */
+        }
+
+
+
+
+        .card:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .footer {
+            background: #3a506b;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .footer a {
+            color: #f7fff7;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Online Consultation Section Styles */
+        .online-consultation {
+            padding: 50px 0;
+        }
+
+        .online-consultation h1 {
+            color: #964b00;
+            /* Darker color */
+            margin-bottom: 20px;
+            font-weight: 900;
+            /* Bolder font weight */
+        }
+
+        .online-consultation p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .online-consultation .card {
+            background: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+            border: none;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* More pronounced shadow */
+            border-radius: 25px; /* More rounded corners */
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for shadow */
+            height: 400px;
+        }
+
+        .online-consultation .card:hover {
+            transform: translateY(-10px); /* Slightly higher lift on hover */
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3); /* Increased shadow on hover */
+        }
+
+        .online-consultation img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .online-consultation .card-body {
+            padding: 20px;
+            overflow-y: auto; /* Enable vertical scrolling */
+        }
+
+        .online-consultation .card-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .online-consultation .card-text {
+            color: #777;
+        }
+
+        .online-consultation .btn-primary {
+            background-color: #e67e22;
+            border-color: #e67e22;
+            transition: background-color 0.3s ease;
+        }
+
+        .online-consultation .btn-primary:hover {
+            background-color: #d35400;
+            border-color: #d35400;
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- Main Header -->
+    <header class="main-header py-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-2 col-md-3 col-6">
+                    <div class="logo-container">
+                        <a href="home.html">
+                            <img src="logo.png" alt="247Pharmed" class="img-fluid">
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-5 col-12 mt-3 mt-md-0">
+                    <div class="search-container">
+                        <input type="text" class="form-control search-input" placeholder="Search medicines, healthcare products..." id="searchInput" onkeyup="showSuggestions()">
+                        <button class="btn search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+<div id="suggestions" class="suggestions"></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-6 text-end">
+
+                    <div id="authButtons">
+<a href="login.html" class="btn btn-outline-primary me-2">Login</a>
+<a href="signup.html" class="btn btn-primary">Sign Up</a>
+</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation (Copied from healthcare-essentials.html) -->
+        <!-- Main Navigation (Corrected for Dropdown Toggle) -->
+        <nav class="navbar navbar-expand-lg navbar-dark main-nav sticky-top">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href='home.html'><i class="fas fa-home me-1"></i>Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="medicines.html"><i class="fas fa-pills me-1"></i>Medicines</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="diagnostics.html"><i class="fas fa-flask me-1"></i>Diagnostics</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="healthcare-essentials.html"><i class="fas fa-first-aid me-1"></i>Healthcare Essentials</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="online-consultation.html"><i class="fas fa-user-md me-1"></i>Online Consultation</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <!-- Ensure data-bs-toggle="dropdown" is on the <a> tag -->
+                            <a class="nav-link dropdown-toggle" href="#" id="dealsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-tag me-2"></i>Deals & Discounts
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="dealsDropdown">
+                                <li><a class="dropdown-item" href="deals-discounts.html">All Deals</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="deals-discounts.html?category=flash">Flash Sales</a></li>
+                                <li><a class="dropdown-item" href="deals-discounts.html?category=seasonal">Seasonal Offers</a></li>
+                                <li><a class="dropdown-item" href="deals-discounts.html?category=subscription">Subscription Benefits</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="basket.html"><i class="fas fa-shopping-cart me-1"></i>Basket/My Orders</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    
+
+    <!-- Online Consultation Section -->
+    <section class="online-consultation container mt-5">
+        <h1 class="text-center">Online Consultation</h1>
+        <p class="text-center">Connect with certified doctors and healthcare professionals from the comfort of your home.</p>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="consultation1.jpg" class="card-img-top" alt="Consultation 1">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">General Physician</h5>
+                        <p class="card-text">Consult with experienced general physicians for common health issues.</p>
+<p class="card-text">Additional information about General Physician. This section can contain a lot more text, which will be scrollable within the card.</p>
+<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        <a href="booking.html" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="consultation2.jpg" class="card-img-top" alt="Consultation 2">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Pediatrician</h5>
+                        <p class="card-text">Get expert advice for your child's health and well-being.</p>
+<p class="card-text">Additional information about Pediatrician. This section can contain a lot more text, which will be scrollable within the card.</p>
+<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        <a href="#" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="consultation3.jpg" class="card-img-top" alt="Consultation 3">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Dermatologist</h5>
+                        <p class="card-text">Consult with dermatologists for skin and hair-related concerns.</p>
+<p class="card-text">Additional information about Dermatologist. This section can contain a lot more text, which will be scrollable within the card.</p>
+<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        <a href="#" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New online consultation cards -->
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="consultation4.jpg" class="card-img-top" alt="Consultation 4">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Cardiologist</h5>
+                        <p class="card-text">Expert consultation for heart-related issues.</p>
+<p class="card-text">Additional information about Cardiologist. This section can contain a lot more text, which will be scrollable within the card.</p>
+<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        <a href="#" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="consultation5.jpg" class="card-img-top" alt="Consultation 5">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Endocrinologist</h5>
+                        <p class="card-text">Consultation for hormonal and endocrine disorders.</p>
+<p class="card-text">Additional information about Endocrinologist. This section can contain a lot more text, which will be scrollable within the card.</p>
+<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        <a href="#" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="consultation6.jpg" class="card-img-top" alt="Consultation 6">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Neurologist</h5>
+                        <p class="card-text">Expert advice for neurological conditions.</p>
+<p class="card-text">Additional information about Neurologist. This section can contain a lot more text, which will be scrollable within the card.</p>
+<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        <a href="#" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="consultation7.jpg" class="card-img-top" alt="Consultation 7">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Psychiatrist</h5>
+                        <p class="card-text">Mental health support and consultation.</p>
+<p class="card-text">Additional information about Psychiatrist. This section can contain a lot more text, which will be scrollable within the card.</p>
+<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        <a href="#" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="consultation8.jpg" class="card-img-top" alt="Consultation 8">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Dietitian</h5>
+                        <p class="card-text">Personalized dietary and nutritional advice.</p>
+<p class="card-text">Additional information about Dietitian. This section can contain a lot more text, which will be scrollable within the card.</p>
+<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        <a href="#" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="consultation9.jpg" class="card-img-top" alt="Consultation 9">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Physiotherapist</h5>
+                        <p class="card-text">Rehabilitation and physical therapy consultation.</p>
+<p class="card-text">Additional information about Physiotherapist. This section can contain a lot more text, which will be scrollable within the card.</p>
+<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        <a href="#" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <h2>Join Our Health Community</h2>
+            <p>Stay updated with the latest health tips and offers.</p>
+            <a href="signup.html" class="btn btn-light">Sign Up Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>About Us</h5>
+                    <p>We are committed to providing the best online consultation services.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li>Email: support@247pharmed.com</li>
+                        <li>Phone: +123 456 7890</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Follow Us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <p>&copy; 2023 247Pharmed. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const profileSection = document.getElementById('profileSection');
+const loginButton = document.querySelector('a[href="login.html"]');
+const signupButton = document.querySelector('a[href="signup.html"]');
+const defaultProfileImage = 'unknown_person.jpg';
+
+            if (user) {
+if (loginButton) loginButton.style.display = 'none';
+if (signupButton) signupButton.style.display = 'none';
+                profileSection.innerHTML = `
+                    <img src="${defaultProfileImage}" alt="Profile" class="profile-image" onclick="changeProfileImage()">
+                    <span>${user.username}</span>
+                `;
+            }
+window.changeProfileImage = function() {
+alert('This feature is under development.');
+}
+        });
+function searchProducts(searchTerm, category) {
+let url = '';
+switch (category) {
+case 'medicines':
+url = `medicines.html?search=${searchTerm}`;
+break;
+case 'healthcare':
+url = `healthcare-essentials.html?search=${searchTerm}`;
+break;
+case 'diagnostics':
+url = `diagnostics.html?search=${searchTerm}`;
+break;
+case 'consultation':
+url = `online-consultation.html?search=${searchTerm}`;
+break;
+default:
+url = `medicines.html?search=${searchTerm}`;
+break;
+}
+            window.location.href = url;
+        }
+
+        function showSuggestions() {
+            const searchTerm = document.getElementById('searchInput').value;
+            const suggestionsDiv = document.getElementById('suggestions');
+            suggestionsDiv.innerHTML = '';
+
+            if (searchTerm.length > 0) {
+                const products = {
+medicines: ["Pain Relief", "Cold & Flu", "Vitamins & Supplements", "Allergy Relief", "Digestive Health", "First Aid", "Eye Care", "Skin Care", "Baby Care"],
+healthcare: ["Face Masks", "Hand Sanitizers", "Thermometers", "First Aid Kit", "Blood Pressure Monitor", "Support Braces", "Air Purifier", "Humidifier", "Fitness Tracker"],
+diagnostics: ["Blood Tests", "X-Ray", "MRI", "Ultrasound", "CT Scan", "ECG", "Allergy Tests", "Genetic Testing", "Cancer Screening"],
+consultation: ["General Physician", "Pediatrician", "Dermatologist", "Cardiologist", "Endocrinologist", "Neurologist", "Psychiatrist", "Dietitian", "Physiotherapist"]
+};
+                let suggestions = [];
+for (const category in products) {
+suggestions = suggestions.concat(products[category].filter(product =>
+product.toLowerCase().includes(searchTerm.toLowerCase())
+).map(product => ({
+name: product,
+category: category
+})));
+}
+
+                if (suggestions.length > 0) {
+                    const ul = document.createElement('ul');
+                    ul.style.listStyleType = 'none';
+                    ul.style.padding = '0';
+                    ul.style.margin = '0';
+                    ul.style.width = '50%';
+                    ul.style.backgroundColor = '#2b7a78';
+                    ul.style.border = 'none';
+                    ul.style.borderRadius = '20px 0 0  20px';
+                    ul.style.position = 'absolute';
+                    ul.style.top = '100%';
+                    ul.style.right = '0';
+                    ul.style.zIndex = '10';
+
+                    suggestions.forEach(suggestion => {
+                        const li = document.createElement('li');
+                        li.style.padding = '10px';
+                        li.style.cursor = 'pointer';
+                        li.textContent = suggestion.name;
+                        li.onclick = function() {
+                            document.getElementById('searchInput').value = suggestion.name;
+searchProducts(suggestion.name, suggestion.category);
+                            suggestionsDiv.innerHTML = '';
+                        };
+                        ul.appendChild(li);
+                    });
+                    suggestionsDiv.appendChild(ul);
+                }
+            }
+        }
+document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const profileSection = document.getElementById('profileSection');
+const authButtons = document.getElementById('authButtons');
+const defaultProfileImage = 'unknown_person.jpg';
+
+            if (user) {
+if (authButtons) authButtons.style.display = 'none';
+                profileSection.innerHTML = `
+                    <img src="${defaultProfileImage}" alt="Profile" class="profile-image" onclick="changeProfileImage()">
+                    <span>${user.username}</span>
+                `;
+            }
+window.changeProfileImage = function() {
+alert('This feature is under development.');
+}
+        });
+    </script>
+    </body>
+</html>

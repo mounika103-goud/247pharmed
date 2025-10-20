@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    // ...existing head section...
+    <title>Daily Deals - 247Pharmed</title>
+</head>
+<body>
+    // ...existing header and navigation...
+
+    <section class="daily-deals container mt-5">
+        <h1 class="text-center mb-4">Today's Special Offers</h1>
+        
+        <!-- Categories Filter -->
+        <div class="filter-section mb-4">
+            <div class="btn-group">
+                <button class="btn btn-outline-primary active" onclick="filterDeals('all')">All</button>
+                <button class="btn btn-outline-primary" onclick="filterDeals('medicines')">Medicines</button>
+                <button class="btn btn-outline-primary" onclick="filterDeals('healthcare')">Healthcare</button>
+                <button class="btn btn-outline-primary" onclick="filterDeals('diagnostics')">Diagnostics</button>
+            </div>
+        </div>
+
+        <!-- Deals Grid -->
+        <div class="row" id="dealsGrid">
+            <!-- Deal cards will be dynamically added here -->
+        </div>
+    </section>
+
+    // ...existing footer...
+
+    <script>
+        function filterDeals(category) {
+            // Filter logic
+        }
+
+        function loadDailyDeals() {
+            // Load deals data
+        }
+    </script>
+</body>
+</html>

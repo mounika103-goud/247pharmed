@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    // ...existing head section from deals-discounts.html...
+    <title>Flash Sales - 247Pharmed</title>
+</head>
+<body>
+    // ...existing header and navigation...
+
+    <section class="flash-sales container mt-5">
+        <h1 class="text-center mb-4">Flash Sales</h1>
+        
+        <!-- Live Flash Sales -->
+        <div class="active-sales">
+            <h3 class="flash-heading"><i class="fas fa-bolt text-warning"></i> Live Now</h3>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card sale-card">
+                        <div class="countdown-badge">02:45:30</div>
+                        <span class="discount-tag">-50%</span>
+                        <img src="product1.jpg" class="card-img-top" alt="Product">
+                        <div class="card-body">
+                            <h5>Premium Multivitamins</h5>
+                            <div class="price-section">
+                                <span class="original">₹999</span>
+                                <span class="discounted">₹499</span>
+                            </div>
+                            <div class="progress mt-2">
+                                <div class="progress-bar bg-danger" style="width: 75%">75% Sold</div>
+                            </div>
+                            <button class="btn btn-primary w-100 mt-3">Grab Now</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add more live sale items -->
+            </div>
+        </div>
+
+        <!-- Upcoming Flash Sales -->
+        <div class="upcoming-sales mt-5">
+            <h3>Coming Soon</h3>
+            <div class="row">
+                <!-- Add upcoming sale items -->
+            </div>
+        </div>
+    </section>
+
+    // ...existing footer...
+
+    <script>
+        function updateCountdowns() {
+            // Update countdown timers
+            document.querySelectorAll('.countdown-badge').forEach(badge => {
+                // Add countdown logic
+            });
+        }
+
+        setInterval(updateCountdowns, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Methods - 247Pharmed</title>
+    <style>
+        .payment-section {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .payment-option {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: #4F46E5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f4f6;
+            border-radius: 0.5rem;
+            color: #4F46E5;
+        }
+
+        .subscription-plans {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: #f8fafc;
+            border-radius: 0.5rem;
+        }
+
+        .plan-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: #4F46E5;
+            color: white;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-section">
+        <h1>Payment Methods</h1>
+        
+        <div class="payment-grid">
+            <div class="payment-option">
+                <div class="payment-header">
+                    <div class="payment-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Cards</h3>
+                </div>
+                <p>Credit & Debit Cards</p>
+                <small>Visa, Mastercard, RuPay</small>
+            </div>
+
+            <div class="payment-option">
+                <div class="payment-header">
+                    <div class="payment-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Net Banking</h3>
+                </div>
+                <p>All Major Banks</p>
+                <small>Instant Payment</small>
+            </div>
+
+            <div class="payment-option">
+                <div class="payment-header">
+                    <div class="payment-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>UPI</h3>
+                </div>
+                <p>Google Pay, PhonePe, Paytm</p>
+                <small>Quick & Secure</small>
+            </div>
+
+            <div class="payment-option">
+                <div class="payment-header">
+                    <div class="payment-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Wallets</h3>
+                </div>
+                <p>Paytm, PhonePe, Amazon Pay</p>
+                <small>Instant Transfer</small>
+            </div>
+
+            <div class="payment-option">
+                <div class="payment-header">
+                    <div class="payment-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Pay Later</h3>
+                </div>
+                <p>LazyPay, Simpl</p>
+                <small>Pay within 15 days</small>
+            </div>
+
+            <div class="payment-option">
+                <div class="payment-header">
+                    <div class="payment-icon">
+                        <i class="fas fa-money-bill"></i>
+                    </div>
+                    <h3>Cash on Delivery</h3>
+                </div>
+                <p>Available for orders below ₹5000</p>
+                <small>T&C Apply</small>
+            </div>
+        </div>
+
+        <div class="subscription-plans">
+            <h2>Subscription Payment Plans</h2>
+            <p>Convenient auto-renewal options for your regular medications and health tests.</p>
+
+            <div class="plan-card">
+                <h3>Monthly Medicine Subscription <span class="badge">Popular</span></h3>
+                <ul>
+                    <li>Auto-renewal every 30 days</li>
+                    <li>5% additional discount</li>
+                    <li>Free priority delivery</li>
+                    <li>Cancel anytime</li>
+                </ul>
+            </div>
+
+            <div class="plan-card">
+                <h3>Quarterly Health Test Plan</h3>
+                <ul>
+                    <li>Auto-schedule every 3 months</li>
+                    <li>10% discount on all tests</li>
+                    <li>Free home sample collection</li>
+                    <li>Flexible rescheduling</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Payment method selection handling
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove active class from all options
+                document.querySelectorAll('.payment-option').forEach(opt => 
+                    opt.classList.remove('active'));
+                // Add active class to selected option
+                option.classList.add('active');
+            });
+        });
+
+        // Subscription plan handling
+        function handleSubscription(plan) {
+            // Implement subscription logic
+            console.log(`Selected plan: ${plan}`);
+            // Show confirmation modal or redirect to subscription details
+        }
+    </script>
+</body>
+</html>

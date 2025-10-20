@@ -1,0 +1,837 @@
+
+<!--
+Project: 247Pharmed Healthcare Platform
+
+Technologies Used:
+- Frontend: HTML5, CSS3 (Bootstrap 5, custom styles), JavaScript (vanilla, some accessibility features)
+- UI Icons: Font Awesome
+- Fonts: Google Fonts (Poppins)
+- Accessibility: Custom accessibility controls, ARIA attributes, multi-language support, dark/light/high-contrast modes
+- Backend: Python (Flask framework, implied by template structure and API endpoints)
+- Data: LocalStorage for cart/user/session, simulated API calls for demo
+- Modal/Components: Bootstrap modal/dialogs
+- Responsive Design: Bootstrap grid system
+- Additional Features: AI Chatbot (JavaScript), Voice Search (Web Speech API), Dynamic search/filtering
+- Deployment: Not specified, but suitable for Azure Web Apps or similar cloud platforms
+
+This file is a diagnostics module template for booking lab tests, comparing labs, tracking reports, and more.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostics - 247Pharmed</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        :root {
+            --primary-color: #2b7a78;
+            --secondary-color: #3a506b;
+            --accent-color: #5fb49c;
+            --light-color: #f0f5f9;
+            --dark-color: #1a1a2e;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url('backgrounddia.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            overflow-x: hidden;
+        }
+         /* Header Styles */
+                /* Header Styles */
+                .main-header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            /* Bootstrap class py-2 adds padding */
+        }
+
+        .logo-container img {
+            height: 60px; /* Consistent logo height */
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Search Styles within Header */
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+        }
+        .search-input {
+            border-radius: 30px;
+            padding: 12px 20px; /* Consistent padding */
+            border: 2px solid var(--light-color);
+            transition: all 0.3s ease;
+        }
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(43, 122, 120, 0.25);
+        }
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px; /* Consistent size */
+            height: 40px; /* Consistent size */
+            transition: all 0.3s ease;
+        }
+        .search-btn:hover {
+            background: var(--secondary-color);
+            transform: rotate(10deg);
+        }
+
+        /* Main Navigation Bar Styles */
+        .main-nav {
+             /* Base styles often handled by Bootstrap classes like navbar-dark, sticky-top */
+             /* Ensure background color consistency if not using navbar-dark/light appropriately */
+        }
+
+        /* Navigation Links Styles (Ensure these specific rules are applied) */
+        .navbar-nav .nav-item {
+            margin: 0 5px; /* Consistent horizontal spacing */
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 600;
+            color: #fff; /* White text */
+            background-color: #2b7a78; /* Teal background */
+            padding: 12px 20px; /* Consistent padding for height/spacing */
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            /* Ensure vertical alignment if needed, though Bootstrap usually handles this */
+            display: flex; /* Helps align icon and text */
+            align-items: center; /* Vertically center icon and text */
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: #3a506b; /* Darker teal on hover */
+            color: #f0f5f9; /* Light background on hover */
+            transform: translateY(-2px); /* Slight lift on hover */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Add shadow */
+        }
+
+        /* Ensure dropdown menu styles are consistent if needed */
+        .dropdown-menu {
+            /* Add specific styles here if default Bootstrap isn't sufficient */
+        }
+        .dropdown-item {
+             /* Add specific styles here if default Bootstrap isn't sufficient */
+        }
+
+
+
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 600;
+            color: #fff; /* White text */
+            background-color: #2b7a78; /* Teal background */
+            padding: 12px 20px; /* Consistent padding for height/spacing */
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            /* Ensure vertical alignment if needed, though Bootstrap usually handles this */
+            display: flex; /* Helps align icon and text */
+            align-items: center; /* Vertically center icon and text */
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: #3a506b; /* Darker teal on hover */
+            color: #f0f5f9; /* Light background on hover */
+            transform: translateY(-2px); /* Slight lift on hover */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Add shadow */
+        }
+
+        /* Ensure dropdown menu styles are consistent if needed */
+        .dropdown-menu {
+            /* Add specific styles here if default Bootstrap isn't sufficient */
+        }
+        .dropdown-item {
+             /* Add specific styles here if default Bootstrap isn't sufficient */
+        }
+
+
+
+        .card:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .footer {
+            background: #3a506b;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .footer a {
+            color: #f7fff7;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Diagnostics Section Styles */
+        .diagnostics {
+            padding: 50px 0;
+        }
+
+        .diagnostics h1 {
+            color: white;
+            /* Darker color */
+            margin-bottom: 20px;
+            font-weight: 900;
+            /* Bolder font weight */
+        }
+
+        .diagnostics p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .diagnostics .card {
+            background: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+            border: none;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* More pronounced shadow */
+            border-radius: 25px; /* More rounded corners */
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for shadow */
+			height: 400px;
+        }
+
+        .diagnostics .card:hover {
+            transform: translateY(-8px);
+            /* Slightly higher lift on hover */
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            /* Increased shadow on hover */
+        }
+
+        .diagnostics img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .diagnostics .card-body {
+            padding: 20px;
+        }
+
+        .diagnostics .card-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .diagnostics .card-text {
+            color: #777;
+        }
+
+        .diagnostics .btn-primary {
+            background-color: #1e88e5;
+            border-color: #1e88e5;
+            transition: background-color 0.3s ease;
+        }
+
+        .diagnostics .btn-primary:hover {
+            background-color: #1565c0;
+            border-color: #1565c0;
+        }
+
+		#profileSection {
+			display: none; /* Hide by default */
+			}
+
+		.card .card-body {
+            overflow-y: auto; /* Enable vertical scrolling */
+            max-height: 300px; /* Set a maximum height for the scrollable area */
+            padding: 15px;
+        }
+
+        .lab-comparison {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .lab-card {
+            border: 1px solid #eee;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lab-logo {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .test-search-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .test-categories {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .category-chip {
+            padding: 8px 15px;
+            background: var(--light-color);
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .category-chip:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .report-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .booking-details {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main Header -->
+        <!-- Main Header -->
+        <header class="main-header py-2">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-2 col-md-3 col-6">
+                        <div class="logo-container">
+                            <a href="home.html">
+                                <img src="logo.png" alt="247Pharmed" class="img-fluid">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-5 col-12 mt-3 mt-md-0">
+                        <div class="search-container">
+                            <input type="text" class="form-control search-input" placeholder="Search medicines, healthcare products..." id="searchInput" onkeyup="showSuggestions()">
+                            <button class="btn search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            <div id="suggestions" class="suggestions"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-6 text-end">
+                        <div id="profileSection">
+                            <!-- Profile content will be dynamically added here -->
+                        </div>
+                        <div id="authButtons">
+                            <a href="login.html" class="btn btn-outline-primary me-2">Login</a>
+                            <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+    
+    <!-- Main Navigation (Copied from healthcare-essentials.html) -->
+       <!-- Main Navigation (Corrected for Dropdown Toggle) -->
+       <nav class="navbar navbar-expand-lg navbar-dark main-nav sticky-top">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href='home.html'><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="medicines.html"><i class="fas fa-pills me-1"></i>Medicines</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="diagnostics.html"><i class="fas fa-flask me-1"></i>Diagnostics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="healthcare-essentials.html"><i class="fas fa-first-aid me-1"></i>Healthcare Essentials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="online-consultation.html"><i class="fas fa-user-md me-1"></i>Online Consultation</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <!-- Ensure data-bs-toggle="dropdown" is on the <a> tag -->
+                        <a class="nav-link dropdown-toggle" href="#" id="dealsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-tag me-2"></i>Deals & Discounts
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dealsDropdown">
+                            <li><a class="dropdown-item" href="deals-discounts.html">All Deals</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="deals-discounts.html?category=flash">Flash Sales</a></li>
+                            <li><a class="dropdown-item" href="deals-discounts.html?category=seasonal">Seasonal Offers</a></li>
+                            <li><a class="dropdown-item" href="deals-discounts.html?category=subscription">Subscription Benefits</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="basket.html"><i class="fas fa-shopping-cart me-1"></i>Basket/My Orders</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Diagnostics Section -->
+    <section class="diagnostics container mt-5">
+        <h1 class="text-center">Diagnostics</h1>
+        <p class="text-center">Book diagnostic tests and health checkups easily.</p>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="diagnostic1.jpg" class="card-img-top" alt="Diagnostic 1">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Blood Tests</h5>
+                        <p class="card-text">Comprehensive blood tests for various health markers.</p>
+                        <div class="row justify-content-center">
+                            <div class="col-12">
+                                <p class="card-text">Cost: ₹ 4150.00</p>
+                            </div>
+							<p class="card-text">Additional information about Blood Tests. This section can contain a lot more text, which will be scrollable within the card.</p>
+							<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        </div>
+                        <a href="#" class="btn btn-primary addToCart" data-name="Blood Tests" data-price="50.00" data-image="diagnostic1.jpg">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="diagnostic2.jpg" class="card-img-top" alt="Diagnostic 2">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">X-Ray</h5>
+                        <p class="card-text">High-quality X-ray imaging services.</p>
+                        <div class="row justify-content-center">
+                            <div class="col-12">
+                                <p class="card-text">Cost: ₹ 2490.00</p>
+                            </div>
+							<p class="card-text">Additional information about X-Ray. This section can contain a lot more text, which will be scrollable within the card.</p>
+							<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        </div>
+                        <a href="#" class="btn btn-primary addToCart" data-name="X-Ray" data-price="30.00" data-image="diagnostic2.jpg">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="diagnostic3.jpg" class="card-img-top" alt="Diagnostic 3">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">MRI</h5>
+                        <p class="card-text">Advanced MRI scans for detailed imaging.</p>
+                        <div class="row justify-content-center">
+                            <div class="col-12">
+                                <p class="card-text">Cost: ₹ 8300.00</p>
+                            </div>
+							<p class="card-text">Additional information about MRI. This section can contain a lot more text, which will be scrollable within the card.</p>
+							<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        </div>
+                        <a href="#" class="btn btn-primary addToCart" data-name="MRI" data-price="100.00" data-image="diagnostic3.jpg">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New diagnostic cards -->
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="diagnostic4.jpg" class="card-img-top" alt="Diagnostic 4">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Ultrasound</h5>
+                        <p class="card-text">Safe and effective ultrasound imaging.</p>
+                        <div class="row justify-content-center">
+                            <div class="col-12">
+                                <p class="card-text">Cost: ₹ 3320.00</p>
+                            </div>
+							<p class="card-text">Additional information about Ultrasound. This section can contain a lot more text, which will be scrollable within the card.</p>
+							<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        </div>
+                        <a href="#" class="btn btn-primary addToCart" data-name="Ultrasound" data-price="40.00" data-image="diagnostic4.jpg">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="diagnostic5.jpg" class="card-img-top" alt="Diagnostic 5">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">CT Scan</h5>
+                        <p class="card-text">Detailed CT scans for accurate diagnosis.</p>
+                        <div class="row justify-content-center">
+                            <div class="col-12">
+                                <p class="card-text">Cost: ₹ 6640.00</p>
+                            </div>
+							<p class="card-text">Additional information about CT Scan. This section can contain a lot more text, which will be scrollable within the card.</p>
+							<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        </div>
+                        <a href="#" class="btn btn-primary addToCart" data-name="CT Scan" data-price="80.00" data-image="diagnostic5.jpg">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="diagnostic6.jpg" class="card-img-top" alt="Diagnostic 6">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">ECG</h5>
+                        <p class="card-text">Heart health monitoring with ECG tests.</p>
+                        <div class="row justify-content-center">
+                            <div class="col-12">
+                                <p class="card-text">Cost: ₹ 1660.00</p>
+                            </div>
+							<p class="card-text">Additional information about ECG. This section can contain a lot more text, which will be scrollable within the card.</p>
+							<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        </div>
+                        <a href="#" class="btn btn-primary addToCart" data-name="ECG" data-price="20.00" data-image="diagnostic6.jpg">Book Now</a>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="diagnostic7.jpg" class="card-img-top" alt="Diagnostic 7">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Allergy Tests</h5>
+                        <p class="card-text">Identify allergies with comprehensive tests.</p>
+                        <div class="row justify-content-center">
+                            <div class="col-12">
+                                <p class="card-text">Cost: ₹ 4980.00</p>
+                            </div>
+							<p class="card-text">Additional information about Allergy Tests. This section can contain a lot more text, which will be scrollable within the card.</p>
+							<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        </div>
+                        <a href="#" class="btn btn-primary addToCart" data-name="Allergy Tests" data-price="60.00" data-image="diagnostic7.jpg">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="diagnostic8.jpg" class="card-img-top" alt="Diagnostic 8">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Genetic Testing</h5>
+                        <p class="card-text">Understand your genetic predispositions.</p>
+                        <div class="row justify-content-center">
+                            <div class="col-12">
+                                <p class="card-text">Cost: ₹ 12450.00</p>
+                            </div>
+							<p class="card-text">Additional information about Genetic Testing. This section can contain a lot more text, which will be scrollable within the card.</p>
+							<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        </div>
+                        <a href="#" class="btn btn-primary addToCart" data-name="Genetic Testing" data-price="150.00" data-image="diagnostic8.jpg">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <img src="diagnostic9.jpg" class="card-img-top" alt="Diagnostic 9">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Cancer Screening</h5>
+                        <p class="card-text">Early detection through cancer screening tests.</p>
+                        <div class="row justify-content-center">
+                            <div class="col-12">
+                                <p class="card-text">Cost: ₹ 8300.00</p>
+                            </div>
+							<p class="card-text">Additional information about Cancer Screening. This section can contain a lot more text, which will be scrollable within the card.</p>
+							<p class="card-text">More details about usage, side effects, and precautions.</p>
+                        </div>
+                        <a href="#" class="btn btn-primary addToCart" data-name="Cancer Screening" data-price="100.00" data-image="diagnostic9.jpg">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-4">
+            <div class="test-search-container">
+                <input type="text" class="form-control" placeholder="Search tests by name, category or symptoms..." 
+                       id="testSearch" onkeyup="searchTests()">
+                <div class="test-categories">
+                    <div class="category-chip" onclick="filterByCategory('thyroid')">Thyroid</div>
+                    <div class="category-chip" onclick="filterByCategory('diabetes')">Diabetes</div>
+                    <div class="category-chip" onclick="filterByCategory('cardiac')">Cardiac</div>
+                    <div class="category-chip" onclick="filterByCategory('liver')">Liver</div>
+                    <div class="category-chip" onclick="filterByCategory('kidney')">Kidney</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="reportSection" class="container mt-4">
+            <!-- Report download section will be appended here -->
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <h2>Book Your Test Today</h2>
+            <p>Take control of your health with our easy and reliable diagnostic services.</p>
+            <a href="deals-discounts.html" class="btn btn-light">Check Our Deals</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container text-center py-3">
+            <p>&copy; 2023 247Pharmed. All rights reserved.</p>
+            <p>
+                <a href="privacy-policy.html">Privacy Policy</a> |
+                <a href="terms-conditions.html">Terms & Conditions</a> |
+                <a href="contact-us.html">Contact Us</a>
+            </p>
+        </div>
+    </footer>
+
+    </script>
+    <script src="js/app.js"></script>
+    </body>
+
+    </html>
+                const itemName = this.dataset.name;
+                const itemPrice = parseFloat(this.parentNode.querySelector('.row > div:nth-child(1) > p').textContent.split('₹')[1].trim());
+                const itemImage = this.dataset.image;
+
+                let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                cart.push({ name: itemName, price: itemPrice, image: itemImage });
+                localStorage.setItem('cart', JSON.stringify(cart));
+
+                alert(`${itemName} added to cart!`);
+				updateCartDisplay();
+            });
+        });
+
+		document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const profileSection = document.getElementById('profileSection');
+			const authButtons = document.getElementById('authButtons');
+			const defaultProfileImage = 'unknown_person.jpg';
+
+            if (user) {
+				if (authButtons) authButtons.style.display = 'none';
+                profileSection.innerHTML = `
+                    <img src="${defaultProfileImage}" alt="Profile" class="profile-image" onclick="changeProfileImage()">
+                    <span>${user.username}</span>
+                `;
+            }
+			window.changeProfileImage = function() {
+				alert('This feature is under development.');
+			}
+        });
+		function searchProducts(searchTerm, category) {
+			let url = '';
+			switch (category) {
+				case 'medicines':
+					url = `medicines.html?search=${searchTerm}`;
+					break;
+				case 'healthcare':
+					url = `healthcare-essentials.html?search=${searchTerm}`;
+					break;
+				case 'diagnostics':
+					url = `diagnostics.html?search=${searchTerm}`;
+					break;
+				case 'consultation':
+					url = `online-consultation.html?search=${searchTerm}`;
+					break;
+				default:
+					url = `medicines.html?search=${searchTerm}`;
+					break;
+			}
+            window.location.href = url;
+        }
+
+        function showSuggestions() {
+            const searchTerm = document.getElementById('searchInput').value;
+            const suggestionsDiv = document.getElementById('suggestions');
+            suggestionsDiv.innerHTML = '';
+
+            if (searchTerm.length > 0) {
+                const products = {
+					medicines: ["Pain Relief", "Cold & Flu", "Vitamins & Supplements", "Allergy Relief", "Digestive Health", "First Aid", "Eye Care", "Skin Care", "Baby Care"],
+					healthcare: ["Face Masks", "Hand Sanitizers", "Thermometers", "First Aid Kit", "Blood Pressure Monitor", "Support Braces", "Air Purifier", "Humidifier", "Fitness Tracker"],
+					diagnostics: ["Blood Tests", "X-Ray", "MRI", "Ultrasound", "CT Scan", "ECG", "Allergy Tests", "Genetic Testing", "Cancer Screening"],
+					consultation: ["General Physician", "Pediatrician", "Dermatologist", "Cardiologist", "Endocrinologist", "Neurologist", "Psychiatrist", "Dietitian", "Physiotherapist"]
+				};
+                let suggestions = [];
+				for (const category in products) {
+					suggestions = suggestions.concat(products[category].filter(product =>
+						product.toLowerCase().includes(searchTerm.toLowerCase())
+					).map(product => ({
+						name: product,
+						category: category
+					})));
+				}
+
+                if (suggestions.length > 0) {
+                    const ul = document.createElement('ul');
+                    ul.style.listStyleType = 'none';
+                    ul.style.padding = '0';
+                    ul.style.margin = '0';
+                    ul.style.width = '50%';
+                    ul.style.backgroundColor = '#2b7a78';
+                    ul.style.border = 'none';
+                    ul.style.borderRadius = '20px 0 0  20px';
+                    ul.style.position = 'absolute';
+                    ul.style.top = '100%';
+                    ul.style.right = '0';
+                    ul.style.zIndex = '10';
+
+                    suggestions.forEach(suggestion => {
+                        const li = document.createElement('li');
+                        li.style.padding = '10px';
+                        li.style.cursor = 'pointer';
+                        li.textContent = suggestion.name;
+                        li.onclick = function() {
+                            document.getElementById('searchInput').value = suggestion.name;
+							searchProducts(suggestion.name, suggestion.category);
+                            suggestionsDiv.innerHTML = '';
+                        };
+                        ul.appendChild(li);
+                    });
+                    suggestionsDiv.appendChild(ul);
+                }
+            }
+        }
+
+        // Test data structure
+        const testData = {
+            thyroid: [
+                { id: 'tsh', name: 'TSH', description: 'Thyroid Stimulating Hormone Test' },
+                { id: 't3', name: 'T3', description: 'Triiodothyronine Test' },
+                { id: 't4', name: 'T4', description: 'Thyroxine Test' }
+            ]
+            // Add more categories...
+        };
+
+        function searchTests() {
+            const searchTerm = document.getElementById('testSearch').value.toLowerCase();
+            let results = [];
+            
+            Object.values(testData).flat().forEach(test => {
+                if (test.name.toLowerCase().includes(searchTerm) || 
+                    test.description.toLowerCase().includes(searchTerm)) {
+                    results.push(test);
+                }
+            });
+
+            displayResults(results);
+        }
+
+        function bookTest(labId) {
+            const modal = new bootstrap.Modal(document.getElementById('bookingModal'));
+            modal.show();
+        }
+
+        function confirmBooking() {
+            const address = document.getElementById('address').value;
+            const date = document.getElementById('collectionDate').value;
+            const time = document.getElementById('collectionTime').value;
+
+            // Simulate booking API call
+            setTimeout(() => {
+                alert('Booking confirmed! A phlebotomist will visit your address for sample collection.');
+                // Store booking details
+                const booking = { address, date, time, status: 'confirmed' };
+                localStorage.setItem('currentBooking', JSON.stringify(booking));
+            }, 1000);
+        }
+
+        // Check for reports
+        function checkReports() {
+            const booking = JSON.parse(localStorage.getItem('currentBooking'));
+            if (booking && booking.status === 'completed') {
+                // Show report download option
+                const reportSection = document.createElement('div');
+                reportSection.className = 'report-card';
+                reportSection.innerHTML = `
+                    <h6>Your Report is Ready!</h6>
+                    <p class="mb-2">Test completed on ${booking.date}</p>
+                    <a href="#" class="btn btn-sm btn-primary" onclick="downloadReport()">Download PDF</a>
+                    <button class="btn btn-sm btn-outline-primary" onclick="consultDoctor()">
+                        Consult Doctor
+                    </button>
+                `;
+                document.getElementById('reportSection').appendChild(reportSection);
+            }
+        }
+
+        function consultDoctor() {
+            // Redirect to consultation booking
+            window.location.href = 'online-consultation.html';
+        }
+    </script>
+
+    <!-- Add booking modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Book Home Collection</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Collection Address</label>
+                    <textarea class="form-control" id="address" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Preferred Date</label>
+                    <input type="date" class="form-control" id="collectionDate">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Preferred Time</label>
+                    <select class="form-control" id="collectionTime">
+                        <option>6:00 AM - 8:00 AM</option>
+                        <option>8:00 AM - 10:00 AM</option>
+                        <option>10:00 AM - 12:00 PM</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

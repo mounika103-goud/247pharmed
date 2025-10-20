@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Support - 247Pharmed</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .support-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .support-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .support-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: #4F46E5;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+        }
+
+        .chat-header {
+            background: #4F46E5;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-body {
+            height: 300px;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            max-width: 80%;
+        }
+
+        .user-message {
+            margin-left: auto;
+            background: #4F46E5;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem 1rem 0 1rem;
+        }
+
+        .bot-message {
+            background: #f3f4f6;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem 1rem 1rem 0;
+        }
+
+        .chat-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #4F46E5;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-button {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Add to existing styles */
+        .ticket-status {
+            padding: 1.5rem;
+            background: rgba(79, 70, 229, 0.05);
+            border-radius: 10px;
+        }
+
+        .status-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .status-timeline::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+
+        .status-point {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 2;
+            background: white;
+            padding: 0 0.5rem;
+        }
+
+        .status-point i {
+            width: 32px;
+            height: 32px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+        }
+
+        .status-point.active i {
+            background: #4F46E5;
+            border-color: #4F46E5;
+            color: white;
+        }
+
+        .status-point span {
+            font-size: 0.75rem;
+            color: #6b7280;
+            white-space: nowrap;
+        }
+
+        .status-point.active span {
+            color: #4F46E5;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="support-container">
+        <h1 class="mb-5">24/7 Customer Support</h1>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="support-card">
+                    <h3>Contact Methods</h3>
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h5>Call Support</h5>
+                            <p>+91 1234567890</p>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h5>Email Support</h5>
+                            <p>support@247pharmed.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="support-card">
+                    <h3>Quick Support</h3>
+                    <p>Choose your preferred way to connect with us:</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="toggleChat()">
+                            <i class="fas fa-comment-dots me-2"></i>Live Chat
+                        </button>
+                        <a href="https://wa.me/1234567890" class="btn btn-success" target="_blank">
+                            <i class="fab fa-whatsapp me-2"></i>WhatsApp Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add after contact methods section -->
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <div class="support-card">
+                    <h3>Submit Support Ticket</h3>
+                    <form id="ticketForm" class="mt-4">
+                        <div class="mb-3">
+                            <label class="form-label">Issue Type</label>
+                            <select class="form-select" required>
+                                <option value="">Select Issue Type</option>
+                                <option value="order">Order Related</option>
+                                <option value="delivery">Delivery Related</option>
+                                <option value="product">Product Related</option>
+                                <option value="payment">Payment Related</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Order ID (if applicable)</label>
+                            <input type="text" class="form-control" placeholder="Enter Order ID">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="4" required 
+                                      placeholder="Please describe your issue..."></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Preferred Language</label>
+                            <select class="form-select" required>
+                                <option value="english">English</option>
+                                <option value="hindi">Hindi</option>
+                                <option value="telugu">Telugu</option>
+                                <option value="tamil">Tamil</option>
+                                <option value="kannada">Kannada</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="callbackRequest">
+                                <label class="form-check-label" for="callbackRequest">
+                                    Request a callback from support team
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="callbackSection" class="mb-3" style="display: none;">
+                            <label class="form-label">Preferred Callback Time</label>
+                            <select class="form-select">
+                                <option value="morning">Morning (9 AM - 12 PM)</option>
+                                <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                                <option value="evening">Evening (4 PM - 8 PM)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submit Ticket</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="support-card">
+                    <h3>Track Ticket Status</h3>
+                    <div class="ticket-tracker mt-4">
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" id="ticketId" 
+                                   placeholder="Enter Ticket ID">
+                            <button class="btn btn-primary" onclick="trackTicket()">
+                                Track
+                            </button>
+                        </div>
+
+                        <div id="ticketStatus" class="ticket-status mt-4" style="display: none;">
+                            <div class="status-timeline">
+                                <div class="status-point active">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Submitted</span>
+                                </div>
+                                <div class="status-point">
+                                    <i class="fas fa-user-clock"></i>
+                                    <span>Under Review</span>
+                                </div>
+                                <div class="status-point">
+                                    <i class="fas fa-tools"></i>
+                                    <span>In Progress</span>
+                                </div>
+                                <div class="status-point">
+                                    <i class="fas fa-check-double"></i>
+                                    <span>Resolved</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span>
+                <i class="fas fa-robot me-2"></i>AI Support
+            </span>
+            <button class="btn-close btn-close-white" onclick="toggleChat()"></button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <!-- Messages will be added here -->
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userInput" class="form-control" placeholder="Type your message...">
+            <button class="btn btn-primary" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <button class="chat-toggle" onclick="toggleChat()">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <a href="https://wa.me/1234567890" class="whatsapp-button" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Chat functionality
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.style.display = chatWindow.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function sendMessage() {
+            const userInput = document.getElementById('userInput');
+            const message = userInput.value.trim();
+            
+            if (message) {
+                addMessage(message, 'user');
+                userInput.value = '';
+                
+                // Simulate AI response
+                setTimeout(() => {
+                    const response = getAIResponse(message);
+                    addMessage(response, 'bot');
+                }, 1000);
+            }
+        }
+
+        function addMessage(message, type) {
+            const chatBody = document.getElementById('chatBody');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${type}-message`;
+            messageDiv.textContent = message;
+            chatBody.appendChild(messageDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function getAIResponse(message) {
+            // Simple AI response logic - replace with actual AI integration
+            const responses = {
+                'hello': 'Hi! How can I help you today?',
+                'order': 'You can check your order status in the My Orders section.',
+                'delivery': 'Standard delivery takes 24-48 hours in metro cities.',
+                'prescription': 'You can upload your prescription in the order section.',
+                'default': 'I\'ll connect you with a human agent for better assistance.'
+            };
+
+            const lowerMessage = message.toLowerCase();
+            for (const [key, response] of Object.entries(responses)) {
+                if (lowerMessage.includes(key)) {
+                    return response;
+                }
+            }
+            return responses.default;
+        }
+
+        // Add initial bot message
+        document.addEventListener('DOMContentLoaded', () => {
+            addMessage('Hi! I\'m your AI assistant. How can I help you today?', 'bot');
+        });
+
+        // Handle enter key in chat input
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        document.getElementById('callbackRequest').addEventListener('change', function() {
+            const callbackSection = document.getElementById('callbackSection');
+            callbackSection.style.display = this.checked ? 'block' : 'none';
+        });
+
+        document.getElementById('ticketForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Generate random ticket ID
+                const ticketId = 'TKT' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                
+                alert(`Ticket submitted successfully!\nYour ticket ID is: ${ticketId}`);
+                this.reset();
+                
+            } catch (error) {
+                alert('Failed to submit ticket. Please try again.');
+            }
+        });
+
+        function trackTicket() {
+            const ticketId = document.getElementById('ticketId').value;
+            const statusDiv = document.getElementById('ticketStatus');
+            
+            if (!ticketId) {
+                alert('Please enter a ticket ID');
+                return;
+            }
+            
+            // Simulate ticket status check
+            statusDiv.style.display = 'block';
+            
+            // Update status points based on ticket progress
+            const points = document.querySelectorAll('.status-point');
+            const progress = Math.floor(Math.random() * points.length);
+            
+            points.forEach((point, index) => {
+                if (index <= progress) {
+                    point.classList.add('active');
+                } else {
+                    point.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
